@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday amira:3</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(45deg,#ff4e50,#fc913a,#f9d423,#ede574);
+    overflow:hidden;
+    font-family:Arial;
+}
+
+.text{
+    font-size:70px;
+    font-weight:900;
+    color:white;
+    text-shadow:0 0 20px #fff;
+}
+
+/* زر التشغيل */
+button{
+    margin-top:20px;
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* الألعاب النارية */
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="text">HAPPY BIRTHDAY AMIRA 🎉</h1>
+<h2 class="text">20</h2>
+<div style="font-size:70px">🎂</div>
+
+<audio id="music" loop>
+   <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button id="btn" onclick="startParty()">اضغط هنا 🎵</button>
+
+<script>
+function startParty(){
+   let music = document.getElementById("music");
+   music.volume = 1.0;
+   music.play().then(()=>{
+       console.log("music playing");
+   }).catch(err=>{
+       alert("اضغط مرة ثانية لتشغيل الصوت 🎵");
+   });
+
+   document.getElementById("btn").style.display="none";
+   setInterval(firework,400);
+}
+
+function firework(){
+   let x=Math.random()*window.innerWidth;
+   let y=Math.random()*window.innerHeight/2;
+   for(let i=0;i<20;i++){
+      let f=document.createElement("div");
+      f.className="firework";
+      f.style.left=x+"px";
+      f.style.top=y+"px";
+      f.style.setProperty('--x',(Math.random()*200-100)+"px");
+      f.style.setProperty('--y',(Math.random()*200-100)+"px");
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1000);
+   }
+}
+</script>
+</script>
+
+</body>
+</html>
